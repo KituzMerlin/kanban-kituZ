@@ -55,10 +55,54 @@ if (priority === "1") {
             else if (priority === "3") {
             taskPriority.classList.add("priority-high");
             }
+
+        const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Excluir";
+            deleteButton.classList.add("delete-button"); 
+            deleteButton.addEventListener("click", function() {
+
+        const confirmation = confirm("Deseja excluir esta tarefa?");
+
+                if (confirmation === true) {
+                task.remove();
+}
+
+});
+        const editButton = document.createElement("button");
+
+                editButton.textContent = "Editar";
+                editButton.classList.add("edit-button");
+
+                editButton.addEventListener("click", function() {
+
+        const newTitle = prompt(
+            "Digite o novo título:",
+             tasktitle.textContent
+    );
+
+        const newcontent = prompt(
+            "Digite a nova descrição:",
+             taskdescription.textContent
+    );
+
+    if (!newTitle || newTitle.trim().length < 3) {
+        alert("Título inválido!");
+        return;
+    }
+
+    
+
+    tasktitle.textContent = newTitle;
+    taskdescription.textContent = newcontent;
+});
         
         task.appendChild(tasktitle);
         task.appendChild(taskdescription);
         task.appendChild(taskPriority);
+        task.appendChild(deleteButton);
+        task.appendChild(editButton);
+        
 
 if (column === "1") {
 todoColumn.appendChild(task);
