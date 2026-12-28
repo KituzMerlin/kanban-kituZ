@@ -4,7 +4,21 @@ const todoColumn = document.getElementById("todo");
 const doingColumn = document.getElementById("doing");
 const doneColumn = document.getElementById("done");
 
-// Função para identificar a prioridade
+function getColumn(column) {
+
+    if (column === "1") {
+        return todoColumn;
+
+    } else if (column === "2") {
+        return doingColumn;
+
+    } else if (column === "3") {
+        return doneColumn;
+    }
+
+    return null;
+}
+
 function getPriorityName(priority) {
     if (priority === "1") {
         return "Baixa";
@@ -17,7 +31,6 @@ function getPriorityName(priority) {
     }
 }
 
-// Evento de cadastro de tarefas
 addtaskbutton.addEventListener("click", function() {
 
     const title = prompt("Digite o nome da matéria");
@@ -27,7 +40,6 @@ addtaskbutton.addEventListener("click", function() {
 
     const priorityName = getPriorityName(priority);
 
-    // Validações
     if (!priorityName) {
         alert("Prioridade inválida!");
         return;
@@ -43,19 +55,15 @@ addtaskbutton.addEventListener("click", function() {
         return;
     }
 
-    // Criação do cartão
     const task = document.createElement("div");
     task.classList.add("task");
 
-    // Título
     const tasktitle = document.createElement("h3");
     tasktitle.textContent = title;
 
-    // Descrição
     const taskdescription = document.createElement("p");
     taskdescription.textContent = description;
 
-    // Prioridade
     const taskPriority = document.createElement("p");
     taskPriority.textContent = "Prioridade: " + priorityName;
 
@@ -67,7 +75,6 @@ addtaskbutton.addEventListener("click", function() {
         taskPriority.classList.add("priority-high");
     }
 
-    // Botão Excluir
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Excluir";
     deleteButton.classList.add("delete-button");
@@ -82,7 +89,6 @@ addtaskbutton.addEventListener("click", function() {
 
     });
 
-    // Botão Editar
     const editButton = document.createElement("button");
     editButton.textContent = "Editar";
     editButton.classList.add("edit-button");
@@ -116,25 +122,54 @@ addtaskbutton.addEventListener("click", function() {
 
     });
 
-    // Adicionando os elementos ao cartão
+const moveSelect = document.createElement("select");
+moveSelect.classList.add("move-select");
+
+const optionTodo = document.createElement("option");
+optionTodo.value = "1";
+optionTodo.textContent = "Matérias";
+
+const optionDoing = document.createElement("option");
+optionDoing.value = "2";
+optionDoing.textContent = "Em andamento";
+
+const optionDone = document.createElement("option");
+optionDone.value = "3";
+optionDone.textContent = "Concluído";
+
+moveSelect.appendChild(optionTodo);
+moveSelect.appendChild(optionDoing);
+moveSelect.appendChild(optionDone);
+
+moveSelect.value = column;
+
+moveSelect.addEventListener("change", function() {
+
+    const selectedColumn = getColumn(moveSelect.value);
+
+    if (selectedColumn) {
+        selectedColumn.appendChild(task);
+    }
+
+});
+
+
     task.appendChild(tasktitle);
     task.appendChild(taskdescription);
     task.appendChild(taskPriority);
     task.appendChild(deleteButton);
     task.appendChild(editButton);
+    task.appendChild(moveSelect);
 
-    // Escolha da coluna
-    if (column === "1") {
-        todoColumn.appendChild(task);
-    } else if (column === "2") {
-        doingColumn.appendChild(task);
-    } else if (column === "3") {
-        doneColumn.appendChild(task);
-    } else {
-        alert("Coluna inválida!");
-        return;
-    }
+const selectedColumn = getColumn(column);
 
-    alert("Tarefa adicionada!");
+if (!selectedColumn) {
+    alert("Coluna inválida!");
+    return;
+}
+
+selectedColumn.appendChild(task);
+
+alert("Tarefa adicionada!");
 
 });
